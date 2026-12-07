@@ -1,0 +1,10 @@
+{
+  "name": "bloom-menstrual-wellness",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Bloom menstrual wellness app: Cloudflare Pages frontend, Render API and PostgreSQL",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "dotenv": "^16.4.7", "express": "^5.1.0", "express-rate-limit": "^8.1.0", "pg": "^8.16.3" }
+}

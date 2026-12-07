@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf7f5">
+  <meta name="description" content="Bloom is a calm, private menstrual cycle calendar and wellness journal.">
+  <title>Bloom — Your Cycle, Gently</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="auth-screen" id="authScreen" hidden>
+    <div class="auth-card">
+      <a class="auth-brand" href="#"><span>✿</span> Bloom<span>.</span></a>
+      <div class="auth-eyebrow">A LITTLE SPACE FOR YOU</div>
+      <h1 id="authTitle">Welcome to your softer space.</h1>
+      <p class="auth-intro" id="authIntro">Create your Bloom account to make your wellness space feel like yours.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Account access">
+        <button type="button" class="auth-tab active" id="showSignup">Create account</button>
+        <button type="button" class="auth-tab" id="showLogin">Sign in</button>
+      </div>
+      <form id="signupForm" class="auth-form">
+        <label for="signupName">What should we call you?</label>
+        <input id="signupName" name="name" type="text" maxlength="50" autocomplete="name" placeholder="Your name" required>
+        <label for="signupEmail">Email address</label>
+        <input id="signupEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+        <label for="signupPassword">Create a password</label>
+        <input id="signupPassword" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="At least 8 characters" required>
+        <label for="signupConfirm">Confirm password</label>
+        <input id="signupConfirm" name="confirmPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Type it again" required>
+        <button class="primary-button full-button" type="submit" id="signupSubmit">Create my Bloom account <i data-lucide="arrow-right"></i></button>
+      </form>
+      <form id="loginForm" class="auth-form" hidden>
+        <label for="loginEmail">Email address</label>
+        <input id="loginEmail" name="email" type="email" maxlength="254" autocomplete="username" placeholder="you@example.com" required>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" name="password" type="password" maxlength="128" autocomplete="current-password" placeholder="Your password" required>
+        <button class="primary-button full-button" type="submit" id="loginSubmit">Sign in to Bloom <i data-lucide="arrow-right"></i></button>
+      </form>
+      <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+      <p class="auth-privacy"><i data-lucide="shield-check"></i> Your account protects access. Cycle and journal entries stay in this browser on this device.</p>
+    </div>
+  </div>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Bloom home"><span class="brand-mark">✿</span><span>Bloom<span class="brand-period">.</span></span></a>
+      <div class="side-caption">YOUR SPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard"><i data-lucide="layout-dashboard"></i><span>Overview</span></a>
+        <a class="nav-link" href="#calendar"><i data-lucide="calendar-days"></i><span>Calendar</span></a>
+        <a class="nav-link" href="#tracking"><i data-lucide="notebook-pen"></i><span>Daily journal</span></a>
+        <a class="nav-link" href="#insights"><i data-lucide="chart-no-axes-combined"></i><span>Cycle insights</span></a>
+        <a class="nav-link" href="#bloom-ai"><i data-lucide="sparkles"></i><span>Bloom AI</span></a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="gentle-card">
+        <span class="gentle-flower">✿</span>
+        <p class="gentle-title">A gentle reminder</p>
+        <p class="gentle-copy">Your cycle is personal. Give yourself room to rest, learn, and feel.</p>
+      </div>
+      <div class="privacy-note"><i data-lucide="shield-check"></i><span>Saved privately on this device</span></div>
+      <button class="text-button settings-button" id="editCycleBtn"><i data-lucide="sliders-horizontal"></i> Cycle settings</button>
+      <div class="account-mini"><span class="account-mini-avatar" id="sidebarAvatar">B</span><span class="account-mini-name" id="sidebarName">Bloom member</span><button type="button" class="logout-button" id="logoutBtn">Sign out</button></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+        <div class="welcome">
+          <div class="eyebrow" id="welcomeEyebrow">YOUR MOMENT TO CHECK IN</div>
+          <h1><span id="personalGreeting">Your cycle,</span> <em>made clearer.</em></h1>
+          <p class="subheading">Track your cycle and daily wellbeing in one place.</p>
+        </div>
+        <div class="top-actions">
+          <div class="today-chip"><i data-lucide="calendar-heart"></i><span id="todayLabel">Today</span></div>
+          <button class="avatar" id="profileBtn" aria-label="Cycle settings">B</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="section-block is-active" aria-hidden="false">
+        <div class="section-heading">
+          <div><div class="eyebrow">AT A GLANCE</div><h2>Your cycle overview</h2><p>A simple view of your current cycle.</p></div>
+          <button class="outline-button" id="logTodayBtn"><i data-lucide="plus"></i> Add daily log</button>
+        </div>
+        <div class="overview-grid">
+          <article class="hero-cycle card">
+            <div class="hero-card-top"><span class="eyebrow light">YOUR CURRENT CYCLE</span><span class="hero-icon"><i data-lucide="flower-2"></i></span></div>
+            <div class="cycle-number"><span id="cycleDay">—</span><small>day</small></div>
+            <p class="hero-status" id="cycleStatus">Add your last period date to begin.</p>
+            <div class="progress-track"><span id="cycleProgress"></span></div>
+            <div class="progress-meta"><span>Cycle progress</span><strong id="cycleProgressLabel">—</strong></div>
+            <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          </article>
+          <article class="metric-card card">
+            <div class="metric-top"><span class="metric-icon rose"><i data-lucide="calendar-heart"></i></span><span class="metric-kicker">NEXT PERIOD</span></div>
+            <div class="metric-value" id="nextPeriod">—</div><p class="metric-detail" id="periodCountdown">Add cycle details to see an estimate.</p>
+            <div class="metric-bottom"><span class="tiny-dot rose-dot"></span>Estimated start date</div>
+          </article>
+          <article class="metric-card card">
+            <div class="metric-top"><span class="metric-icon lilac"><i data-lucide="sparkles"></i></span><span class="metric-kicker">OVULATION</span></div>
+            <div class="metric-value" id="ovulationDate">—</div><p class="metric-detail" id="ovulationCountdown">Based on your average cycle.</p>
+            <div class="metric-bottom"><span class="tiny-dot lilac-dot"></span>Estimated, not guaranteed</div>
+          </article>
+          <article class="metric-card card">
+            <div class="metric-top"><span class="metric-icon peach"><i data-lucide="droplets"></i></span><span class="metric-kicker">PERIOD LENGTH</span></div>
+            <div class="metric-value" id="periodLength">—</div><p class="metric-detail">Average recorded duration</p>
+            <div class="metric-bottom"><span class="tiny-dot peach-dot"></span>Days of bleeding</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="calendar" class="section-block" aria-hidden="true">
+        <div class="section-heading">
+          <div><div class="eyebrow">PLAN WITH KINDNESS</div><h2>Your calendar</h2><p>Select a date to view or update your records.</p></div>
+          <div class="month-shortcut"><i data-lucide="calendar"></i><span id="calendarMonthShort">This month</span></div>
+        </div>
+        <div class="calendar-layout">
+          <article class="card calendar-card">
+            <div class="calendar-toolbar">
+              <div><h3 id="monthTitle">Month Year</h3><p>Tap a day to see its details</p></div>
+              <div class="calendar-controls"><button id="prevMonth" aria-label="Previous month"><i data-lucide="chevron-left"></i></button><button id="nextMonth" aria-label="Next month"><i data-lucide="chevron-right"></i></button></div>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="legend">
+              <span><i class="legend-dot period-dot"></i>Period</span>
+              <span><i class="legend-dot predicted-dot"></i>Predicted</span>
+              <span><i class="legend-dot fertile-dot"></i>Fertile window</span>
+              <span><i class="legend-dot ovulation-dot"></i>Ovulation</span>
+            </div>
+          </article>
+          <aside class="card day-card">
+            <div class="day-card-top"><span class="eyebrow">DAY DETAILS</span><span class="day-sparkle">✧</span></div>
+            <h3 id="selectedDate">Choose a date</h3>
+            <div class="day-status" id="selectedStatus">Select a day on the calendar to explore it.</div>
+            <div class="soft-divider"></div>
+            <div class="detail-list">
+              <div><span>Cycle day</span><strong id="selectedCycleDay">—</strong></div>
+              <div><span>Period</span><strong id="selectedPeriod">—</strong></div>
+              <div><span>Fertile window</span><strong id="selectedFertile">—</strong></div>
+              <div><span>Journal entry</span><strong id="selectedLog">Not logged</strong></div>
+            </div>
+            <button class="primary-button full-button" id="logSelectedBtn"><i data-lucide="plus"></i> Log this day</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="tracking" class="section-block" aria-hidden="true">
+        <div class="section-heading">
+          <div><div class="eyebrow">CHECK IN WITH YOURSELF</div><h2>Daily journal</h2><p>Save symptoms, flow, mood, and notes by date.</p></div>
+          <span class="private-pill"><i data-lucide="lock-keyhole"></i> Private to this browser</span>
+        </div>
+        <div class="card journal-card">
+          <div class="journal-heading"><div><span class="eyebrow">YOUR DAILY ENTRY</span><h3 id="trackingDate">Today’s check-in</h3></div><span class="journal-flower">✿</span></div>
+          <form id="trackingForm">
+            <div class="form-group">
+              <label class="form-label">How are you feeling?</label>
+              <div class="mood-grid">
+                <label class="mood-option"><input type="radio" name="mood" value="Happy"><span class="mood-emoji">😊</span><span>Happy</span></label>
+                <label class="mood-option"><input type="radio" name="mood" value="Calm"><span class="mood-emoji">😌</span><span>Calm</span></label>
+                <label class="mood-option"><input type="radio" name="mood" value="Low"><span class="mood-emoji">🥺</span><span>Low</span></label>
+                <label class="mood-option"><input type="radio" name="mood" value="Irritated"><span class="mood-emoji">😤</span><span>Irritated</span></label>
+                <label class="mood-option"><input type="radio" name="mood" value="Anxious"><span class="mood-emoji">😰</span><span>Anxious</span></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Flow intensity</label>
+              <div class="pill-options">
+                <label><input type="radio" name="flow" value="None"><span>None</span></label>
+                <label><input type="radio" name="flow" value="Light"><span>Light</span></label>
+                <label><input type="radio" name="flow" value="Medium"><span>Medium</span></label>
+                <label><input type="radio" name="flow" value="Heavy"><span>Heavy</span></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Any symptoms?</label>
+              <div class="symptom-grid">
+                <label><input type="checkbox" name="symptoms" value="Cramps"><span>Cramps</span></label>
+                <label><input type="checkbox" name="symptoms" value="Headache"><span>Headache</span></label>
+                <label><input type="checkbox" name="symptoms" value="Bloating"><span>Bloating</span></label>
+                <label><input type="checkbox" name="symptoms" value="Fatigue"><span>Fatigue</span></label>
+                <label><input type="checkbox" name="symptoms" value="Acne"><span>Acne</span></label>
+                <label><input type="checkbox" name="symptoms" value="Back pain"><span>Back pain</span></label>
+                <label><input type="checkbox" name="symptoms" value="Tender breasts"><span>Tender breasts</span></label>
+                <label><input type="checkbox" name="symptoms" value="Cravings"><span>Cravings</span></label>
+              </div>
+            </div>
+            <div class="form-group"><label class="form-label" for="notes">A note to yourself <span class="optional">· optional</span></label><textarea id="notes" rows="4" maxlength="1200" placeholder="Anything you want to remember about today?"></textarea></div>
+            <div class="journal-actions"><p id="saveMessage" class="save-message" aria-live="polite"></p><button type="submit" class="primary-button"><i data-lucide="bookmark-check"></i> Save entry</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="insights" class="section-block" aria-hidden="true">
+        <div class="section-heading"><div><div class="eyebrow">GET TO KNOW YOUR PATTERNS</div><h2>Cycle insights</h2><p>Your recorded dates and cycle patterns.</p></div></div>
+        <div class="insight-grid">
+          <article class="card insight-card"><span class="metric-kicker">AVERAGE CYCLE</span><strong id="averageCycle">—</strong><p>Days between recorded period starts</p></article>
+          <article class="card insight-card"><span class="metric-kicker">PERIOD RECORDS</span><strong id="periodHistoryCount">0</strong><p>Period starts saved</p></article>
+          <article class="card insight-card"><span class="metric-kicker">JOURNAL ENTRIES</span><strong id="entryCount">0</strong><p>Daily check-ins saved</p></article>
+        </div>
+        <article class="card history-card"><div class="history-heading"><div><h3>Period history</h3><p>Your saved period start dates</p></div><button class="text-button" id="exportBtn"><i data-lucide="download"></i> Export data</button></div><form id="periodForm" class="period-entry-form"><div><label for="periodStartInput">Period start date</label><input type="date" id="periodStartInput" required></div><div><label for="periodDurationInput">Duration (days)</label><input type="number" id="periodDurationInput" min="1" max="15" value="5" required></div><button type="submit" class="outline-button"><i data-lucide="plus"></i> Record period</button></form><div id="historyList" class="history-list"><p class="empty-state">No period records yet. Add your last period date to get started.</p></div></article>
+      </section>
+
+      <section id="bloom-ai" class="section-block ai-section" aria-hidden="true">
+        <div class="section-heading">
+          <div><div class="eyebrow">A SUPPORTIVE SPACE TO ASK</div><h2>Bloom AI</h2><p>Ask questions about periods, cycle tracking, and everyday wellbeing.</p></div>
+          <button class="text-button" id="clearAiBtn" type="button"><i data-lucide="trash-2"></i> Clear chat</button>
+        </div>
+        <article class="card ai-card">
+          <div class="ai-topline"><div class="ai-avatar"><i data-lucide="sparkles"></i></div><div><strong>Bloom AI assistant</strong><span>Helpful information, not a medical diagnosis</span></div><span class="ai-online"><i></i> Ready</span></div>
+          <div class="ai-messages" id="aiMessages" aria-live="polite" aria-label="Chat messages">
+            <div class="ai-message assistant"><div class="ai-bubble">Hi! I'm Bloom AI. You can ask me about menstrual cycles, common symptoms, or how to use your tracker. What would you like to know?</div></div>
+          </div>
+          <div class="ai-suggestions" id="aiSuggestions">
+            <button type="button" class="ai-suggestion">Why is my period late?</button>
+            <button type="button" class="ai-suggestion">What can help with cramps?</button>
+            <button type="button" class="ai-suggestion">How is cycle length calculated?</button>
+          </div>
+          <form id="aiForm" class="ai-compose">
+            <label class="ai-consent"><input type="checkbox" id="aiContextConsent"><span>Allow Bloom AI to use my cycle dates and logged symptoms, mood, and flow for this message. Journal notes are never shared.</span></label>
+            <div class="ai-input-row"><textarea id="aiInput" rows="1" maxlength="2000" placeholder="Ask Bloom AI anything..." aria-label="Message Bloom AI" required></textarea><button class="ai-send" id="aiSendBtn" type="submit" aria-label="Send message"><i data-lucide="arrow-up"></i></button></div>
+            <div class="ai-compose-foot"><span>Your message is sent to Groq to generate a reply.</span><span id="aiStatus" role="status">Enter to send · Shift + Enter for a new line</span></div>
+          </form>
+        </article>
+        <p class="ai-disclaimer">Bloom AI can make mistakes and does not replace a qualified healthcare professional. Do not use it for diagnosis, emergencies, or contraception decisions. Avoid sharing identifying details.</p>
+      </section>
+
+      <footer class="footer"><span class="footer-brand">Bloom <b>✿</b></span><span>Made with care. Your body, your rhythm.</span><a href="#dashboard">Back to top ↑</a></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="setupModal" aria-hidden="true">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close dialog"><i data-lucide="x"></i></button>
+      <div class="modal-symbol">✿</div><div class="eyebrow centered">A FRESH START</div>
+      <h2 id="modalTitle">Let’s personalize Bloom.</h2>
+      <p class="modal-intro">A few details help create an estimated calendar. You can change these anytime.</p>
+      <form id="setupForm">
+        <label for="lastPeriod">First day of your most recent period</label><input type="date" id="lastPeriod" required>
+        <div class="input-pair"><div><label for="cycleLengthInput">Average cycle length</label><div class="input-suffix"><input type="number" id="cycleLengthInput" min="15" max="60" value="28" required><span>days</span></div></div><div><label for="periodLengthInput">Period duration</label><div class="input-suffix"><input type="number" id="periodLengthInput" min="1" max="15" value="5" required><span>days</span></div></div></div>
+        <p class="field-hint">Cycle length is counted from the first day of one period to the first day of the next.</p>
+        <button class="primary-button full-button" type="submit">Create my calendar <i data-lucide="arrow-right"></i></button>
+      </form>
+      <p class="modal-disclaimer"><i data-lucide="shield-check"></i> Your entries are stored in this browser, not sent to a server.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
